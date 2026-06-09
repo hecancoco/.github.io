@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can (Coco) He — Strategy Researcher, HEC Paris</title>
+<meta name="description" content="Can (Coco) He, PhD candidate in Strategy at HEC Paris. Research on corporate purpose, stakeholder management, team adaptation, and nonmarket strategy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Spline+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F7F4;
+    --paper-card:#FFFFFF;
+    --ink:#1F2421;
+    --muted:#6E726B;
+    --faint:#9A9D95;
+    --rule:#E3E2DB;
+    --accent:#2F5D52;
+    --accent-ink:#234741;
+    --accent-soft:#EAF0ED;
+    --maxw:1080px;
+    --sidebar:312px;
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Spline Sans",system-ui,-apple-system,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;}
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 clamp(20px,5vw,56px);
+    display:grid;
+    grid-template-columns:var(--sidebar) 1fr;
+    gap:clamp(36px,5vw,76px);
+    align-items:start;
+  }
+
+  /* ---------------- Sidebar ---------------- */
+  .side{
+    position:sticky;
+    top:0;
+    height:100vh;
+    padding:clamp(40px,7vh,68px) 0 32px;
+    display:flex;
+    flex-direction:column;
+  }
+  .brand{
+    font-family:var(--serif);
+    font-optical-sizing:auto;
+    font-weight:500;
+    font-size:clamp(2.1rem,3vw,2.7rem);
+    line-height:1.04;
+    letter-spacing:-0.015em;
+    margin:0 0 18px;
+  }
+  .brand .paren{color:var(--accent);font-style:italic;font-weight:400;}
+  .role{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    line-height:1.7;
+    margin:0 0 26px;
+  }
+  .role b{color:var(--ink);font-weight:500;}
+
+  .nav{margin-top:8px;display:flex;flex-direction:column;gap:2px;}
+  .nav a{
+    font-family:var(--mono);
+    font-size:.78rem;
+    letter-spacing:.02em;
+    text-decoration:none;
+    color:var(--muted);
+    padding:5px 0;
+    display:flex;
+    align-items:baseline;
+    gap:11px;
+    transition:color .2s ease;
+  }
+  .nav a .idx{color:var(--faint);font-size:.68rem;min-width:1.6em;}
+  .nav a .lbl{position:relative;}
+  .nav a .lbl::after{
+    content:"";
+    position:absolute;left:0;bottom:-2px;height:1px;width:0;
+    background:var(--accent);transition:width .25s ease;
+  }
+  .nav a:hover{color:var(--ink);}
+  .nav a:hover .lbl::after{width:100%;}
+  .nav a.active{color:var(--accent);}
+  .nav a.active .idx{color:var(--accent);}
+  .nav a.active .lbl::after{width:100%;}
+
+  .side-foot{margin-top:auto;padding-top:30px;}
+  .side-foot a{
+    font-family:var(--mono);
+    font-size:.74rem;
+    letter-spacing:.02em;
+    color:var(--muted);
+    text-decoration:none;
+    display:inline-flex;align-items:center;gap:7px;
+    border-bottom:1px solid transparent;
+    transition:color .2s,border-color .2s;
+  }
+  .side-foot a:hover{color:var(--accent);border-color:var(--accent);}
+  .side-foot .row{margin-bottom:8px;}
+
+  /* ---------------- Main ---------------- */
+  main{padding:clamp(40px,7vh,68px) 0 96px;min-width:0;}
+
+  .lede{
+    font-family:var(--serif);
+    font-optical-sizing:auto;
+    font-weight:400;
+    font-size:clamp(1.32rem,2vw,1.62rem);
+    line-height:1.46;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    margin:0 0 14px;
+    max-width:30ch;
+  }
+  .lede em{color:var(--accent-ink);font-style:italic;}
+  .sub-lede{
+    color:var(--muted);
+    max-width:62ch;
+    margin:0 0 8px;
+  }
+
+  section{padding:38px 0 2px;border-top:1px solid var(--rule);margin-top:42px;}
+  section:first-of-type{border-top:none;margin-top:40px;}
+  .s-head{display:flex;align-items:baseline;gap:14px;margin-bottom:24px;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.7rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  .s-title{
+    font-family:var(--serif);
+    font-optical-sizing:auto;
+    font-weight:500;
+    font-size:1.5rem;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+
+  /* entry rail */
+  .entry{
+    display:grid;
+    grid-template-columns:118px 1fr;
+    gap:8px 22px;
+    padding:14px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .entry:last-child{border-bottom:none;}
+  .entry .when{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.02em;
+    color:var(--muted);
+    padding-top:3px;
+    white-space:nowrap;
+  }
+  .entry .title{
+    font-weight:600;
+    font-size:1.02rem;
+    margin:0 0 2px;
+  }
+  .entry .place{color:var(--accent-ink);font-weight:500;}
+  .entry .meta{color:var(--muted);font-size:.94rem;margin:0;}
+  .entry ul{margin:7px 0 0;padding-left:1.05em;color:var(--muted);font-size:.94rem;}
+  .entry ul li{margin:3px 0;}
+  .entry ul li::marker{color:var(--accent);}
+
+  .tag{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:.64rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--accent-ink);
+    background:var(--accent-soft);
+    padding:2px 8px;
+    border-radius:2px;
+    margin-left:8px;
+    vertical-align:1.5px;
+  }
+
+  /* publications / projects list */
+  .ref{padding:14px 0;border-bottom:1px solid var(--rule);}
+  .ref:last-child{border-bottom:none;}
+  .ref p{margin:0;}
+  .ref .auth{color:var(--muted);}
+  .ref .work{font-weight:500;}
+  .ref .venue{color:var(--accent-ink);font-style:italic;}
+
+  /* talks */
+  .talk{padding:16px 0;border-bottom:1px solid var(--rule);}
+  .talk:last-child{border-bottom:none;}
+  .talk h3{margin:0 0 3px;font-size:1.02rem;font-weight:600;}
+  .talk .auth{color:var(--muted);font-size:.92rem;margin:0 0 9px;}
+  .talk ul{margin:0;padding-left:1.05em;color:var(--muted);font-size:.93rem;}
+  .talk ul li{margin:3px 0;}
+  .talk ul li::marker{color:var(--accent);}
+  .talk .future{color:var(--accent-ink);}
+
+  .plain-list{margin:0;padding:0;list-style:none;}
+  .plain-list li{
+    padding:9px 0;
+    border-bottom:1px solid var(--rule);
+    display:grid;
+    grid-template-columns:62px 1fr;
+    gap:18px;
+  }
+  .plain-list li:last-child{border-bottom:none;}
+  .plain-list .yr{font-family:var(--mono);font-size:.72rem;color:var(--muted);padding-top:2px;}
+  .plain-list .txt{color:var(--muted);}
+
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;}
+  @media(max-width:560px){.skills{grid-template-columns:1fr;}}
+  .skills h3{
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 10px;font-weight:500;
+  }
+  .skills p{margin:0;color:var(--ink);}
+  .skills .lang{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--rule);}
+  .skills .lang:last-child{border-bottom:none;}
+  .skills .lang span:last-child{color:var(--muted);font-family:var(--mono);font-size:.78rem;}
+
+  footer.page{
+    margin-top:60px;padding-top:24px;border-top:1px solid var(--rule);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;color:var(--faint);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+
+  /* ---------------- Responsive ---------------- */
+  @media(max-width:880px){
+    .wrap{grid-template-columns:1fr;gap:0;}
+    .side{position:static;height:auto;padding:42px 0 4px;}
+    .side-foot{margin-top:22px;}
+    .nav{flex-flow:row wrap;gap:4px 18px;margin-top:14px;}
+    .nav a{padding:3px 0;}
+    .nav a .lbl::after{display:none;}
+    main{padding:18px 0 72px;}
+    .entry{grid-template-columns:1fr;gap:2px;}
+    .entry .when{padding-top:0;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <h1 class="brand">Can <span class="paren">(Coco)</span> He</h1>
+    <p class="role">
+      <b>PhD Candidate · Strategy</b><br>
+      HEC Paris
+    </p>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about"><span class="idx">01</span><span class="lbl">About</span></a>
+      <a href="#education"><span class="idx">02</span><span class="lbl">Education</span></a>
+      <a href="#publications"><span class="idx">03</span><span class="lbl">Publications</span></a>
+      <a href="#projects"><span class="idx">04</span><span class="lbl">Working Papers</span></a>
+      <a href="#grants"><span class="idx">05</span><span class="lbl">Grants</span></a>
+      <a href="#experience"><span class="idx">06</span><span class="lbl">Experience</span></a>
+      <a href="#teaching"><span class="idx">07</span><span class="lbl">Teaching</span></a>
+      <a href="#talks"><span class="idx">08</span><span class="lbl">Talks &amp; Service</span></a>
+      <a href="#skills"><span class="idx">09</span><span class="lbl">Skills</span></a>
+    </nav>
+    <div class="side-foot">
+      <!-- Edit these links: email is live; add your Scholar / LinkedIn / CV PDF below -->
+      <div class="row"><a href="mailto:can.he@hec.edu">can.he@hec.edu</a></div>
+      <div class="row"><a href="Can_He_CV_2026.pdf">Download CV (PDF) →</a></div>
+      <!-- <div class="row"><a href="https://scholar.google.com/...">Google Scholar →</a></div> -->
+      <!-- <div class="row"><a href="https://www.linkedin.com/in/...">LinkedIn →</a></div> -->
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+
+    <section id="about" style="border-top:none;margin-top:0;padding-top:8px;">
+      <p class="lede">Research on <em>corporate purpose</em> — and how it shapes the way organizations perform, adapt, and act.</p>
+      <p class="sub-lede">I am a PhD candidate in the Strategy and Business Policy Department at HEC Paris, advised by Rodolphe Durand. My work studies corporate purpose across stakeholder management, team adaptation, and nonmarket strategy, combining quantitative methods, inductive case studies, and text analysis with large language models.</p>
+      <div class="entry" style="border-bottom:none;padding-bottom:0;margin-top:18px;">
+        <div class="when">Interests</div>
+        <div>
+          <p class="meta">Stakeholder management · Corporate purpose · Adaptation · Nonmarket strategy · Social-psychological process</p>
+          <p class="meta" style="margin-top:6px;">Methods: quantitative analysis · inductive case study · text analysis · large language models</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="s-head"><span class="eyebrow">02</span><h2 class="s-title">Education</h2></div>
+
+      <div class="entry">
+        <div class="when">2023 – Present</div>
+        <div>
+          <p class="title"><span class="place">HEC Paris</span> · Paris, France</p>
+          <p class="meta">PhD in Management — Strategy and Business Policy</p>
+          <ul>
+            <li>Advisor: Rodolphe Durand</li>
+            <li>Dissertation: Corporate Purpose and Performance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when">2019</div>
+        <div>
+          <p class="title"><span class="place">Bocconi University</span> · Milan, Italy</p>
+          <p class="meta">MSc in Economic and Social Sciences</p>
+          <ul>
+            <li>Thesis: Social Insurance and Sex Ratio at Birth — Evidence from China's New Rural Pension Program</li>
+            <li>Advisor: Eliana La Ferrara · Excellent International Student Scholarship (full program)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when">2017</div>
+        <div>
+          <p class="title"><span class="place">Shanghai Lixin University of Accounting and Finance</span> · Shanghai, China</p>
+          <p class="meta">BA in Economics</p>
+          <ul>
+            <li>Excellent Student Scholarship (full program length)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications">
+      <div class="s-head"><span class="eyebrow">03</span><h2 class="s-title">Publications</h2></div>
+      <div class="ref">
+        <p><span class="auth">He, C. C. (2025).</span> <span class="work">Women Leading Teams, Leadership Style, and Team Cohesion.</span> In <span class="venue">Academy of Management Proceedings</span> (Vol. 2025, No. 1, p. 15201). Valhalla, NY: Academy of Management.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="s-head"><span class="eyebrow">04</span><h2 class="s-title">Selected Working Papers</h2></div>
+
+      <div class="ref">
+        <p><span class="work">Corporate purpose receptivity as a social-emotional process.</span> <span class="tag">In preparation</span></p>
+        <p class="auth">Can He, Quy Huy &amp; Rodolphe Durand</p>
+      </div>
+      <div class="ref">
+        <p><span class="work">Why some teams adapt better: team cohesion and corporate purpose.</span> <span class="tag">In preparation</span></p>
+        <p class="auth">Rodolphe Durand &amp; Can He</p>
+      </div>
+      <div class="ref">
+        <p><span class="work">A new method to measure corporate purpose through large language models.</span> <span class="tag">Data analysis</span></p>
+        <p class="auth">Can He</p>
+      </div>
+      <div class="ref">
+        <p><span class="work">Firms' strategic political concealment behavior.</span> <span class="tag">Data analysis</span></p>
+        <p class="auth">Can He &amp; John K. Mawdsley</p>
+      </div>
+    </section>
+
+    <section id="grants">
+      <div class="s-head"><span class="eyebrow">05</span><h2 class="s-title">Research Grants</h2></div>
+
+      <div class="entry">
+        <div class="when">€32,000</div>
+        <div>
+          <p class="title">Political concealment behavior dataset</p>
+          <p class="meta">HEC Paris Foundation &amp; HEC Paris Qatar — with John K. Mawdsley</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">€1,500</div>
+        <div>
+          <p class="title">Why some teams adapt better: team cohesion and corporate purpose</p>
+          <p class="meta">Sustainability &amp; Organizations Institute — supervised by Rodolphe Durand</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">€1,500</div>
+        <div>
+          <p class="title">A new method for measuring corporate purpose</p>
+          <p class="meta">École Universitaire de Recherche</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="s-head"><span class="eyebrow">06</span><h2 class="s-title">Research Experience</h2></div>
+
+      <div class="entry">
+        <div class="when">Oct 2023 – Present</div>
+        <div>
+          <p class="title"><span class="place">HEC Paris</span></p>
+          <p class="meta">Research Assistant — Strategy and Business Policy Department · Paris, France</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2021 – 2023</div>
+        <div>
+          <p class="title"><span class="place">CEIBS</span></p>
+          <p class="meta">Research Assistant (Contract) — Strategy and Entrepreneurship Department · Shanghai, China</p>
+          <p class="meta" style="margin-top:2px;">Supervisor: Wei (Vivian) Guo</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2019 – 2021</div>
+        <div>
+          <p class="title"><span class="place">INSEAD</span></p>
+          <p class="meta">Pre-doctoral Research Assistant (Contract) · Remote</p>
+          <p class="meta" style="margin-top:2px;">Faculty projects with Philipp Meyer-Doyle and Hyunjin Kim</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2016 – 2017</div>
+        <div>
+          <p class="title"><span class="place">SAP</span></p>
+          <p class="meta">Mission Control Center Intern · Shanghai, China</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="teaching">
+      <div class="s-head"><span class="eyebrow">07</span><h2 class="s-title">Teaching</h2></div>
+
+      <div class="entry">
+        <div class="when">Dec 2023 – Present</div>
+        <div>
+          <p class="title"><span class="place">HEC Paris</span> — Teaching Assistant</p>
+          <p class="meta">MBA course · Master courses · Paris, France</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2021 – 2023</div>
+        <div>
+          <p class="title"><span class="place">CEIBS</span> — Teaching Assistant</p>
+          <p class="meta">DBA · EMBA · MBA courses · Shanghai, China</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="talks">
+      <div class="s-head"><span class="eyebrow">08</span><h2 class="s-title">Talks &amp; Service</h2></div>
+
+      <div class="talk">
+        <h3>Corporate purpose receptivity as a social-emotional process</h3>
+        <p class="auth">He, C., Huy, Q., &amp; Durand, R.</p>
+        <ul>
+          <li>4th Purpose Day, Paris — 2026</li>
+          <li class="future">SMS Special Conference on Stakeholder Governance, Hong Kong — 2026 (scheduled)</li>
+          <li class="future">SMS Berlin — 2026 (scheduled)</li>
+          <li class="future">EGOS — 2026 (scheduled)</li>
+        </ul>
+      </div>
+
+      <div class="talk">
+        <h3>Why some teams adapt better: team cohesion and corporate purpose</h3>
+        <p class="auth">Durand, R., &amp; He, C.</p>
+        <ul>
+          <li>8th Berkeley Culture Connect Conference, UC Berkeley Haas — 2026</li>
+          <li>2nd TUM–HEC Paris Doctoral Workshop, Paris — 2025</li>
+          <li>Academy of Management, Copenhagen — 2025</li>
+          <li>3rd Purpose Day, Paris — 2025</li>
+        </ul>
+      </div>
+
+      <div class="talk">
+        <h3>A new method to measure corporate purpose through large language models</h3>
+        <p class="auth">He, C.</p>
+        <ul>
+          <li>Purposeful Leadership Seminar, S&amp;O Center, Paris — 2025</li>
+        </ul>
+      </div>
+
+      <div class="talk">
+        <h3>Participation &amp; organizing</h3>
+        <ul class="plain-list" style="margin-top:6px;">
+          <li><span class="yr">2026</span><span class="txt">5th Nonmarket Strategy Research Community Doctoral Conference · S&amp;O Research Day</span></li>
+          <li><span class="yr">2025</span><span class="txt">17th ARCS Annual Conference · S&amp;O Research Day · HEC–INSEAD–ESSEC Management Workshop</span></li>
+          <li><span class="yr">2024</span><span class="txt">New Stakeholder Theory Conference, Paris · HEC Paris Strategy Seminars · ESSEC–HEC–INSEAD Workshop</span></li>
+          <li><span class="yr">2022</span><span class="txt">Organizer — 1st Strategic Entrepreneurship Academic Community Conference, CEIBS</span></li>
+        </ul>
+      </div>
+
+      <div class="talk">
+        <h3>Service</h3>
+        <p class="auth" style="margin-bottom:0;">Ad-hoc reviewer — Academy of Management Annual Conference · Alliance for Research on Corporate Sustainability (ARCS) Annual Conference</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="s-head"><span class="eyebrow">09</span><h2 class="s-title">Skills &amp; Languages</h2></div>
+      <div class="skills">
+        <div>
+          <h3>Programming &amp; Methods</h3>
+          <p>Python · Stata · R · Large language models</p>
+          <p style="color:var(--muted);margin-top:8px;">Computational text analysis · statistical analysis · survey design · qualitative coding · archival research</p>
+        </div>
+        <div>
+          <h3>Languages</h3>
+          <div class="lang"><span>Mandarin</span><span>Native</span></div>
+          <div class="lang"><span>English</span><span>Advanced</span></div>
+          <div class="lang"><span>Italian</span><span>Intermediate</span></div>
+          <div class="lang"><span>French</span><span>Beginner</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page">
+      <span>Can (Coco) He</span>
+      <span>HEC Paris · Updated 2026</span>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // Active-section highlighting in the nav
+  const links = Array.from(document.querySelectorAll('.nav a'));
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const sections = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = map.get(e.target.id);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-12% 0px -78% 0px', threshold: 0 });
+  sections.forEach(s => navObserver.observe(s));
+
+  // Gentle reveal on scroll
+  const reveals = document.querySelectorAll('section');
+  reveals.forEach(s => s.classList.add('reveal'));
+  const revObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); revObserver.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(s => revObserver.observe(s));
+</script>
+</body>
+</html>
